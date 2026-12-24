@@ -1,0 +1,9 @@
+{
+  // Konfigurasi Cloudflare Workers (Static Assets) — dibaca saat deploy dari GitHub.
+  // Ganti "name" dengan nama proyek Anda (huruf kecil, angka, tanda minus).
+  "name": "bukuinduk-sd",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

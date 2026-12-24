@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com https://cdn.sheetjs.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://sheets.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src data: blob: https://accounts.google.com https://drive.google.com https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0B1E46" />
+  <title>Buku Induk Digital SD — SaaS Multi-Tenant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
+  <link rel="stylesheet" href="styles.bc0b96860c.css" />
+  <link rel="preload" href="app.0a61bedf78.js" as="script" />
+  <link rel="preload" href="vendor/lucide-0.469.0.min.js" as="script" />
+  <script src="config.js"></script>
+  <script defer src="vendor/lucide-0.469.0.min.js"></script>
+  <script defer src="app.0a61bedf78.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="bg-canvas text-slate-700 antialiased selection:bg-blue-600 selection:text-white">
+<!-- ROOT CONTAINER FULL PAGE 100VW x 100VH -->
+  <div id="saas-fullscreen-root">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- MODAL KONFIRMASI & DIALOG UNIVERSAL -->
+  <div id="universal-modal" class="fixed inset-0 z-[99995] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div id="universal-modal-card" class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col border border-slate-100">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">Judul Modal</h3>
+        <button onclick="App.closeModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto text-sm text-slate-700 space-y-4"></div>
+      <div id="modal-footer" class="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LANDING PAGE & GATEWAY LOGIN / REGISTRASI (TAMPILAN BERBEDA)  -->
+  <!-- ===================================================================== -->
+  <section id="login-view" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0B1E46] via-[#132B5E] to-[#1E40AF]">
+    <div class="max-w-6xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-white/10">
+
+      <!-- Kolom Kiri: Branding (Klik Logo 3X untuk Portal Owner) & Switcher -->
+      <div id="auth-left-panel" class="lg:col-span-5 bg-[#0B1E46] text-white p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-600/20 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-yellow-400/10 rounded-full blur-2xl"></div>
+
+        <div class="relative z-10">
+          <!-- LOGO APLIKASI (KLIK 3X UNTUK AKSES PORTAL OWNER) -->
+          <div onclick="App.handleLogoTripleClick()" title="Logo Aplikasi" class="inline-flex items-center gap-3 mb-8 cursor-pointer select-none group">
+            <div id="landing-brand-logo-box" class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 overflow-hidden group-active:scale-95 transition">
+              <i data-lucide="book-open-check" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <span id="landing-brand-name" class="font-extrabold text-lg tracking-tight block leading-none">BUKU INDUK</span>
+              <span class="text-xs text-blue-300 font-medium tracking-wider uppercase">Digital SD • SaaS</span>
+            </div>
+          </div>
+
+          <h1 id="hero-auth-title" class="text-2xl lg:text-3xl font-extrabold leading-tight mb-4">
+            Administrasi Peserta Didik Terpadu &amp; Aman.
+          </h1>
+          <p id="hero-auth-desc" class="text-slate-300 text-sm leading-relaxed mb-6">
+            Sistem Buku Induk Digital Sekolah Dasar berbasis arsitektur <strong class="text-white">Database-per-Tenant</strong>. Seluruh data Google Sheets dan arsip Google Drive otomatis dibuatkan pada akun email aktif sekolah Anda.
+          </p>
+
+          <!-- Tombol Switcher Interaktif -->
+          <div class="p-1.5 rounded-2xl bg-white/10 border border-white/15 grid grid-cols-2 gap-1.5 mb-6">
+            <button type="button" id="tab-btn-login" onclick="App.switchAuthMode('login')" class="py-2.5 px-4 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+              <span>Login Klien Terdaftar</span>
+            </button>
+            <button type="button" id="tab-btn-register" onclick="App.switchAuthMode('register')" class="py-2.5 px-4 rounded-xl text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center gap-2">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              <span>Daftar Akun Aplikasi</span>
+            </button>
+          </div>
+
+          <div class="space-y-2.5 text-xs text-slate-300">
+            <div class="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+              <i data-lucide="database" class="w-4 h-4 text-yellow-400 shrink-0"></i>
+              <span>Auto-Provisioning Spreadsheet &amp; Drive ke Email Aktif Client</span>
+            </div>
+            <div class="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+              <i data-lucide="zap" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>Super Cepat Tanpa Loading • Inputan Realtime Tanpa Jeda</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+          <span>v4.5 Enterprise Multi-Tenant</span>
+          <span id="env-badge" class="px-2.5 py-1 rounded-full bg-yellow-400/20 text-yellow-300 font-semibold">MODE PREVIEW</span>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Menampilkan Tampilan Berbeda untuk LOGIN KLIEN TERDAFTAR vs DAFTAR AKUN APLIKASI -->
+      <div class="lg:col-span-7 flex items-center bg-white">
+
+        <!-- TAMPILAN 1: HALAMAN LOGIN KLIEN YANG SUDAH TERDAFTAR -->
+        <div id="auth-pane-login" class="w-full p-8 lg:p-12 auth-single-animate">
+          <div class="max-w-md w-full mx-auto">
+
+            <!-- NOTIFIKASI BALASAN REALTIME SAAT AKUN SUDAH DIAKTIFKAN OWNER -->
+            <div id="activation-realtime-banner" class="hidden mb-5 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 text-xs shadow-sm notif-soft-in">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="text-sm font-extrabold text-emerald-900">Akun Sekolah Anda Telah Diaktifkan Owner!</div>
+                  <p id="activation-realtime-text" class="mt-0.5 font-semibold text-emerald-800">Database &amp; Google Drive klien sudah aktif. Silakan langsung login menggunakan akun yang didaftarkan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- NOTIFIKASI KHUSUS SETELAH DAFTAR AKUN APLIKASI + TOMBOL KLIK WA OWNER -->
+            <div id="registration-success-banner" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 text-xs shadow-sm notif-soft-in">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1 space-y-2">
+                  <div class="text-sm font-extrabold text-amber-900">Pendaftaran Akun Berhasil</div>
+                  <p class="font-semibold text-amber-800 leading-relaxed">
+                    Akun sekolah Anda sedang menunggu verifikasi &amp; aktivasi Owner. Setelah diaktifkan, Anda dapat langsung login menggunakan akun yang didaftarkan.
+                  </p>
+                  <div class="text-[11px] text-amber-800 bg-white/80 p-2 rounded-xl border border-amber-200">
+                    <div>Database Otomatis: <strong id="registered-db-code-label" class="font-mono text-blue-700">db_client_new</strong></div>
+                    <div>No. WhatsApp Owner: <strong id="registered-owner-wa-label" class="text-emerald-700">6281234567890</strong></div>
+                  </div>
+                  <a id="registered-wa-link" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-2 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>HUBUNGI VIA CHAT WA ( KLIK WA )</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase tracking-wider">Portal Klien Terdaftar</span>
+                <h2 class="text-2xl font-bold text-slate-900 mt-1">Masuk ke Portal Sekolah</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Masukkan Email / Username dan Kata Sandi akun terdaftar Anda.</p>
+              </div>
+              <button type="button" onclick="App.switchAuthMode('register')" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 shrink-0">
+                <span>Daftar Baru</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <form id="login-form" onsubmit="App.handleLogin(event)" autocomplete="off" class="space-y-4">
+              <input type="hidden" id="login-tenant" value="" />
+
+              <!-- Kartu Identitas Sekolah/Perusahaan Otomatis -->
+              <div id="auto-detected-tenant-box" class="hidden p-3.5 rounded-2xl bg-sky-50 border border-blue-200 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="school" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">Identitas Sekolah / Perusahaan Aktif</div>
+                  <div id="auto-detected-tenant-name" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">-</div>
+                  <div id="auto-detected-tenant-meta" class="text-[11px] text-slate-500 truncate">-</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold shrink-0">AKTIF</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email / Username Pengguna</label>
+                <div class="relative">
+                  <input type="text" id="login-username" name="login_username_clean" oninput="App.handleLoginUsernameInput(this.value)" required autocomplete="off" value="" placeholder="Masukkan email terdaftar atau username..." class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600" />
+                  <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Kata Sandi</label>
+                  <span class="text-xs text-slate-400">Klik ikon mata untuk preview</span>
+                </div>
+                <div class="relative">
+                  <input type="password" id="login-password" name="login_password_clean" required autocomplete="new-password" value="" placeholder="Masukkan kata sandi..." class="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600" />
+                  <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                  <button type="button" onclick="App.togglePassword('login-password', 'pwd-eye-icon')" title="Lihat / Sembunyikan Password" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-blue-600">
+                    <i id="pwd-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="login-btn" class="w-full py-3.5 px-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-full shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 text-sm">
+                <span>Masuk ke Sistem</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+
+            <!-- LOGIN DENGAN GOOGLE (akun Google sekolah yang sama dengan email terdaftar) -->
+            <div id="google-login-section" class="hidden mt-5">
+              <div class="flex items-center gap-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <span class="flex-1 h-px bg-slate-200"></span><span>atau</span><span class="flex-1 h-px bg-slate-200"></span>
+              </div>
+              <div id="google-login-btn" class="mt-4 flex justify-center min-h-[44px]"></div>
+              <p id="google-login-hint" class="mt-2 text-center text-[11px] text-slate-400">Masuk dengan akun Google yang emailnya terdaftar pada sekolah Anda.</p>
+            </div>
+
+            <!-- PANEL DATA DUMMY TENANT & ROLE SIMULASI (OTOMATIS HILANG SAAT IS_PREVIEW = false) -->
+            <div id="preview-credentials-box" class="hidden mt-6 p-4 rounded-2xl bg-sky-50 border border-sky-100 space-y-3">
+              <div>
+                <div class="text-[11px] font-extrabold text-sky-900 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <i data-lucide="database" class="w-3.5 h-3.5 text-blue-600"></i>
+                  <span>Data Dummy Tenant (4 Sekolah Multi-Tenant)</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN01-MERDEKA', 'admin', 'edudigital')" class="p-2 bg-white hover:bg-blue-600 hover:text-white rounded-xl border border-sky-200 text-left group">
+                    <div class="font-bold text-slate-800 group-hover:text-white">1. SDN 01 Merdeka (ACTIVE)</div>
+                    <div class="text-[10px] text-slate-500 group-hover:text-blue-100">db_client_001 • Data Lengkap</div>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN02-HARAPAN', 'info@sdn02harapan.sch.id', 'edudigital')" class="p-2 bg-white hover:bg-blue-600 hover:text-white rounded-xl border border-sky-200 text-left group">
+                    <div class="font-bold text-slate-800 group-hover:text-white">2. SDN 02 Harapan (ACTIVE)</div>
+                    <div class="text-[10px] text-slate-500 group-hover:text-blue-100">db_client_002 • DB Terpisah</div>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDIT03-ALAZHAR', 'admin@sdit03cendekia.sch.id', 'edudigital')" class="p-2 bg-white hover:bg-amber-500 hover:text-white rounded-xl border border-amber-300 text-left group">
+                    <div class="font-bold text-amber-800 group-hover:text-white">3. SDIT 03 Cendekia (BARU)</div>
+                    <div class="text-[10px] text-slate-500 group-hover:text-amber-100">db_client_003 • Notif Owner</div>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDS04-PELITA', 'operator@sdspelita.sch.id', 'edudigital')" class="p-2 bg-white hover:bg-rose-600 hover:text-white rounded-xl border border-rose-200 text-left group">
+                    <div class="font-bold text-rose-700 group-hover:text-white">4. SDS 04 Pelita (SUSPENDED)</div>
+                    <div class="text-[10px] text-slate-500 group-hover:text-rose-100">db_client_004 • Uji Blokir</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-sky-200/70">
+                <div class="text-[10px] font-bold text-slate-500 uppercase mb-1.5">Simulasi Role Internal SDN 01 Merdeka:</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN01-MERDEKA', 'admin', 'edudigital')" class="p-1.5 bg-white hover:bg-blue-600 hover:text-white rounded-lg border border-sky-200 text-left">
+                    <span class="font-bold block">Tenant Admin</span>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN01-MERDEKA', 'kepsek', 'edudigital')" class="p-1.5 bg-white hover:bg-blue-600 hover:text-white rounded-lg border border-sky-200 text-left">
+                    <span class="font-bold block">Kepala Sekolah</span>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN01-MERDEKA', 'operator', 'edudigital')" class="p-1.5 bg-white hover:bg-blue-600 hover:text-white rounded-lg border border-sky-200 text-left">
+                    <span class="font-bold block">Operator TU</span>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN01-MERDEKA', 'walikelas', 'edudigital')" class="p-1.5 bg-white hover:bg-blue-600 hover:text-white rounded-lg border border-sky-200 text-left">
+                    <span class="font-bold block">Wali Kelas 6A</span>
+                  </button>
+                  <button type="button" onclick="App.fillDummyTenant('TNT-SDN01-MERDEKA', 'guru', 'edudigital')" class="p-1.5 bg-white hover:bg-blue-600 hover:text-white rounded-lg border border-sky-200 text-left">
+                    <span class="font-bold block">Guru Mapel</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOOTNOTE APLIKASI -->
+            <div class="mt-6 pt-4 border-t border-slate-100 text-center text-[11px] font-semibold text-slate-400">
+              AB App Studio <span class="text-blue-600 font-bold">#kopitaburrokokbeak</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAMPILAN 2: HALAMAN DAFTAR AKUN APLIKASI (TAMPILAN BERBEDA + AUTO-DB KE DRIVE) -->
+        <div id="auth-pane-register" class="hidden w-full p-8 lg:p-10 bg-gradient-to-br from-amber-50/50 via-white to-sky-50/40 auth-single-animate">
+          <div class="max-w-lg w-full mx-auto">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-900 text-[10px] font-extrabold uppercase tracking-wider">Pendaftaran Akun Baru • Auto-DB</span>
+                <h2 class="text-2xl font-bold text-slate-900 mt-1">Daftar Akun Aplikasi</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Isi alamat email aktif untuk pembuatan database &amp; Drive client otomatis.</p>
+              </div>
+              <button type="button" onclick="App.switchAuthMode('login')" class="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1 shrink-0">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Kembali Login</span>
+              </button>
+            </div>
+
+            <form id="register-client-form" onsubmit="App.handleClientRegistration(event)" autocomplete="off" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">NPSN / Kode Instansi *</label>
+                  <input type="text" name="npsn" maxlength="12" required placeholder="Contoh: 20260505" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">No. WhatsApp PIC / Operator *</label>
+                  <input type="tel" name="whatsapp" required placeholder="081234567890" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Sekolah / Perusahaan *</label>
+                <input type="text" name="schoolName" required placeholder="Contoh: SD Negeri 05 Cendekia Nusantara" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Alamat Email Aktif (Pembuatan Database Otomatis ke Drive Client) *</label>
+                <div class="relative">
+                  <input type="email" name="clientEmail" required placeholder="email.aktif@sekolah.sch.id" class="w-full pl-9 pr-3.5 py-2.5 bg-sky-50/70 border border-blue-300 rounded-xl text-sm font-medium focus:outline-none focus:border-blue-600" />
+                  <i data-lucide="mail" class="w-4 h-4 text-blue-600 absolute left-3 top-3"></i>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Database klien otomatis dibuat &amp; tersimpan langsung di Google Drive alamat email aktif ini.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Lengkap Admin *</label>
+                  <input type="text" name="adminName" required placeholder="Nama Operator / Kepsek" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Buat Kata Sandi Akun *</label>
+                  <div class="relative">
+                    <input type="password" id="reg-password" name="password" required minlength="8" placeholder="Min. 8 karakter, huruf + angka" autocomplete="new-password" class="w-full pl-3.5 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600" />
+                    <button type="button" onclick="App.togglePassword('reg-password', 'reg-pwd-eye')" title="Lihat / Sembunyikan Password" class="absolute right-3 top-2.5 text-slate-400 hover:text-blue-600">
+                      <i id="reg-pwd-eye" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-submit-registration" class="w-full py-3.5 px-6 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold rounded-full shadow-lg shadow-yellow-400/25 flex items-center justify-center gap-2 text-sm mt-2">
+                <i data-lucide="rocket" class="w-4 h-4"></i>
+                <span>Daftar &amp; Buat Database Otomatis</span>
+              </button>
+            </form>
+
+            <!-- FOOTNOTE APLIKASI -->
+            <div class="mt-5 pt-3 border-t border-slate-200/70 text-center text-[11px] font-semibold text-slate-400">
+              AB App Studio <span class="text-blue-600 font-bold">#kopitaburrokokbeak</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MAIN APPLICATION SHELL (DESKTOP FIXED SIDEBAR + SCROLL RIGHT)  -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row">
+
+    <!-- MOBILE OVERLAY BACKDROP -->
+    <div id="sidebar-backdrop" onclick="App.toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="app-sidebar" class="fixed lg:static top-0 left-0 z-50 h-screen w-[270px] bg-[#0B1E46] text-slate-300 flex flex-col justify-between -translate-x-full lg:translate-x-0 shrink-0 select-none">
+      <div class="flex flex-col min-h-0 flex-1">
+        <!-- Brand Header -->
+        <div class="h-16 px-6 flex items-center justify-between border-b border-white/10 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="sidebar-brand-logo-box" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md overflow-hidden shrink-0">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div id="sidebar-brand-title" class="font-extrabold text-white text-sm tracking-tight leading-none truncate">BukuInduk<span class="text-yellow-400">SD</span></div>
+              <div id="sidebar-tenant-npsn" class="text-[11px] text-blue-300 mt-0.5 font-medium truncate">NPSN: 20260101</div>
+            </div>
+          </div>
+          <button onclick="App.toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav id="sidebar-nav" class="p-4 space-y-1 overflow-y-auto flex-1"></nav>
+      </div>
+
+      <!-- Menu Keluar (Logout) -->
+      <div class="px-4 pt-2 shrink-0">
+        <button type="button" id="sidebar-logout-btn" onclick="App.confirmLogout()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-200 bg-rose-500/10 hover:bg-rose-500 hover:text-white border border-rose-400/20 transition">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+          <span>Keluar (Logout)</span>
+        </button>
+      </div>
+
+      <!-- Bottom Client-Owned Storage Status Card -->
+      <div class="p-4 shrink-0">
+        <div class="p-4 rounded-2xl bg-[#132B5E] border border-white/10">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="sidebar-db-label" class="text-xs font-bold text-white">Client-Owned Storage</span>
+          </div>
+          <div id="sidebar-db-code" class="text-[11px] font-mono text-yellow-300 font-bold mb-0.5">db_client_001</div>
+          <p id="sidebar-school-name" class="text-[11px] text-slate-300 truncate mb-3">SDN 01 Merdeka Nusantara</p>
+          <button onclick="App.navigate('settings')" class="w-full py-2 px-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span>Logo, Nama &amp; Backup DB</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE AREA -->
+    <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-y-auto">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 lg:px-8 flex items-center justify-between gap-4 shrink-0 no-print">
+        <div class="flex items-center gap-3 flex-1 max-w-xl">
+          <button onclick="App.toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Search Capsule -->
+          <div class="relative flex-1">
+            <input type="text" id="global-search-input" oninput="App.handleGlobalSearch(this.value)" placeholder="Cari NIS, NISN, atau Nama Peserta Didik..." class="w-full pl-10 pr-4 py-2 bg-slate-100/90 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-blue-600 rounded-full text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/15" />
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Academic Year Filter -->
+          <div id="topbar-ay-box" class="hidden md:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200/70">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-600"></i>
+            <select id="global-ay-filter" onchange="App.changeAcademicYear(this.value)" class="bg-transparent text-xs font-bold text-slate-700 focus:outline-none cursor-pointer"></select>
+          </div>
+
+          <!-- Notification Bell -->
+          <button onclick="App.handleNotificationClick()" title="Notifikasi Persetujuan & Klien Baru" class="relative p-2.5 rounded-full bg-slate-100 hover:bg-slate-200/70 text-slate-600">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="approval-badge-count" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Tombol Status OAuth 2.0 Google Drive Client (Pendekatan A: Zero-Owner-Access) -->
+          <button id="client-oauth-status-btn" onclick="ClientGoogleOAuth.connectClientGoogleAccount(true)" title="Hubungkan / Perbarui Sesi Google Drive & Sheets Milik Sekolah" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold transition">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span id="client-oauth-status-label">Google Drive Client</span>
+          </button>
+
+          <!-- User Profile & Logout -->
+          <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+            <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-xs" id="topbar-user-avatar">AD</div>
+            <div class="hidden sm:block text-left">
+              <div id="topbar-user-name" class="text-xs font-bold text-slate-900 leading-tight">Administrator</div>
+              <div id="topbar-user-role" class="text-[11px] font-medium text-blue-600">Tenant Admin</div>
+            </div>
+            <button type="button" id="topbar-logout-btn" onclick="App.confirmLogout()" title="Keluar dari aplikasi" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold text-slate-500 hover:text-red-600 hover:bg-red-50 ml-1">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span class="hidden md:inline">Keluar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC MAIN CONTENT VIEWPORT -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-10 max-w-[1440px] w-full mx-auto space-y-6"></main>
+
+      <!-- FOOTNOTE WORKSPACE APLIKASI -->
+      <footer class="px-4 sm:px-6 lg:px-8 py-4 border-t border-slate-200/70 text-center text-xs font-semibold text-slate-400 no-print">
+        AB App Studio <span class="text-blue-600 font-bold">#kopitaburrokokbeak</span>
+      </footer>
+
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg no-print">
+      <button onclick="App.navigate('dashboard')" class="flex flex-col items-center p-2 text-slate-600 hover:text-blue-600 text-[11px] font-semibold">
+        <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
+        <span>Beranda</span>
+      </button>
+      <button onclick="App.navigate('students')" class="flex flex-col items-center p-2 text-slate-600 hover:text-blue-600 text-[11px] font-semibold">
+        <i data-lucide="users" class="w-5 h-5 mb-0.5"></i>
+        <span>Siswa</span>
+      </button>
+      <button onclick="App.navigate('buku-induk')" class="flex flex-col items-center p-2 text-blue-600 text-[11px] font-bold">
+        <div class="w-10 h-10 -mt-5 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 mb-0.5">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <span>Buku Induk</span>
+      </button>
+      <button onclick="App.navigate('academic')" class="flex flex-col items-center p-2 text-slate-600 hover:text-blue-600 text-[11px] font-semibold">
+        <i data-lucide="award" class="w-5 h-5 mb-0.5"></i>
+        <span>Akademik</span>
+      </button>
+      <button onclick="App.toggleMobileSidebar(true)" class="flex flex-col items-center p-2 text-slate-600 hover:text-blue-600 text-[11px] font-semibold">
+        <i data-lucide="grid" class="w-5 h-5 mb-0.5"></i>
+        <span>Menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- HIDDEN PRINT AREA UNTUK OUTPUT CETAK A4 RESMI -->
+  <div id="print-area" class="hidden"></div>
+
+  </div><!-- END #saas-fullscreen-root -->
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION CORE (MODULAR ES6+, SUPER RESPONSIF & REALTIME)-->
+  <!-- ===================================================================== -->
+</body>
+</html>
